@@ -206,6 +206,41 @@ body::before{
 .secondary { background:#eef2f7; color:#111; }
 .muted { color:var(--muted); }
 
+/* INNER-PAGE ARROWS */
+.page-switcher{position:fixed;top:50%;transform:translateY(-50%);z-index:70;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(7,17,31,.68);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 14px 38px rgba(7,17,31,.25);transition:.2s ease}
+.page-switcher:hover{background:var(--blue);transform:translateY(-50%) scale(1.06)}
+.page-switcher.left{left:14px}.page-switcher.right{right:14px}
+
+/* SHOP */
+.shop-hero{background:linear-gradient(135deg,#07111f,#0b2448 58%,#0b63f6);color:#fff}
+.shop-hero p{color:#d8e7ff}.shop-hero::after{background:radial-gradient(circle,rgba(54,214,255,.34),transparent 70%)}
+.shop-carousel-wrap{position:relative;margin:0 0 34px}
+.shop-carousel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 24px}
+.shop-carousel::-webkit-scrollbar{display:none}
+.featured-product{min-width:min(430px,86vw);scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.featured-product img,.product-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1f4f8}
+.featured-copy{padding:22px}.featured-copy h3{margin:0 0 7px;font-size:25px}.price{font-size:21px;font-weight:800;color:var(--blue)}
+.carousel-control{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border:0;border-radius:50%;background:rgba(7,17,31,.78);color:#fff;font-size:21px;cursor:pointer;box-shadow:0 12px 30px rgba(7,17,31,.25)}
+.carousel-control.prev{left:12px}.carousel-control.next{right:12px}
+.shop-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.filter-btn{border:1px solid #cbd5e1;background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:22px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transition:.2s ease}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
+.product-body{padding:20px}.product-body h3{margin:0 0 7px}.product-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-count{display:inline-flex;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#fff;color:var(--blue);align-items:center;justify-content:center;margin-left:5px}
+.checkout-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid #cfd8e6;border-radius:13px;background:#fff;font:inherit;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(11,99,246,.14);border-color:var(--blue)}
+.order-summary{position:sticky;top:80px;background:#f6f9fe;border:1px solid var(--line);border-radius:22px;padding:22px}
+.cart-line,.total-line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #dfe7f2}.total-line{font-size:20px;font-weight:800;border:0;padding-top:16px}
+.qty-controls{display:inline-flex;gap:7px;align-items:center}.qty-controls button{width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;background:#dfe8f6;font-weight:800}
+.discount-row{display:flex;gap:9px;margin-top:16px}.discount-row input{min-width:0;flex:1;padding:11px;border:1px solid #cfd8e6;border-radius:12px}
+.status-message{min-height:22px;margin-top:10px;font-size:14px;font-weight:700}.status-message.success{color:#087443}.status-message.error{color:#b42318}
+.montonio-btn{width:100%;margin-top:16px;background:#6b45ff;color:#fff;border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:800;cursor:pointer}.montonio-btn:disabled{opacity:.55;cursor:not-allowed}
+
 /* FOOTER */
 .footer {
   background:linear-gradient(180deg,#111827,#05070d);
@@ -240,6 +275,10 @@ body::before{
   .card{padding:22px;border-radius:22px;}
   .nav{overflow-x:auto; flex-wrap:nowrap;}
   .nav button{white-space:nowrap;}
+  .page-switcher{width:46px;height:46px;font-size:18px;top:auto;bottom:18px;transform:none}.page-switcher:hover{transform:scale(1.05)}
+  .page-switcher.left{left:14px}.page-switcher.right{right:14px}
+  .checkout-layout{grid-template-columns:1fr}.order-form{grid-template-columns:1fr}.field.full{grid-column:auto}.order-summary{position:static}
+  .carousel-control{width:44px;height:44px}.featured-product{min-width:88vw}
 }
 </style>
 </head>
@@ -264,6 +303,7 @@ body::before{
     <p>Tallinn, Estonia</p>
     <p>info@siliconport.ee</p>
     <div class="footer-links">
+      <a href="#" onclick="loadShop()">Souvenir Shop</a>
       <a href="#" onclick="loadInfo('contact')">Contact us</a>
       <a href="#" onclick="loadInfo('about')">About us</a>
       <a href="#" onclick="loadGrants()">Business & Startup Grants</a>
@@ -284,6 +324,7 @@ body::before{
 <!-- DROPDOWN MENU -->
 <div class="menu" id="menu">
   <div class="menu-item" onclick="goHome()">Home</div>
+  <div class="menu-item" onclick="loadShop()">Souvenir Shop</div>
 
   <div class="menu-item" onclick="toggleSubmenu('business-sub')">Business <span class="arrow">▼</span></div>
   <div class="submenu" id="business-sub">
@@ -306,6 +347,8 @@ body::before{
 
 <!-- INFORMATION PAGE -->
 <div class="page" id="information">
+  <button class="page-switcher left" onclick="loadBusinessIntro()" aria-label="Go to Business Port"><i class="fa-solid fa-arrow-left"></i></button>
+  <button class="page-switcher right" onclick="goHome()" aria-label="Go to homepage"><i class="fa-solid fa-house"></i></button>
   <div class="nav">
     <button onclick="loadInfoIntro()">Information Port</button>
     <button onclick="loadInfo('news')">News</button>
@@ -319,6 +362,8 @@ body::before{
 
 <!-- BUSINESS PAGE -->
 <div class="page" id="business">
+  <button class="page-switcher left" onclick="goHome()" aria-label="Go to homepage"><i class="fa-solid fa-house"></i></button>
+  <button class="page-switcher right" onclick="loadInfoIntro()" aria-label="Go to Information Port"><i class="fa-solid fa-arrow-right"></i></button>
   <div class="nav">
     <button onclick="loadBusinessIntro()">Business Port</button>
     <button onclick="loadStartups()">Startups</button>
@@ -330,6 +375,19 @@ body::before{
   <div class="main" id="biz-content"></div>
 </div>
 
+<!-- SOUVENIR SHOP -->
+<div class="page" id="shop">
+  <button class="page-switcher left" onclick="goHome()" aria-label="Go to homepage"><i class="fa-solid fa-arrow-left"></i></button>
+  <button class="page-switcher right" onclick="loadInfoIntro()" aria-label="Go to Information Port"><i class="fa-solid fa-arrow-right"></i></button>
+  <div class="nav">
+    <button onclick="loadShop()">Souvenir Shop</button>
+    <button onclick="document.getElementById('products').scrollIntoView()">Products</button>
+    <button onclick="document.getElementById('checkout').scrollIntoView()">Order <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+  <div class="main" id="shop-content"></div>
+</div>
+
+<script src="config.js"></script>
 <script>
 const fallbackImage = "file_0000000001787246833b6198b7d40451~2.png";
 
@@ -372,14 +430,16 @@ function showPage(id){
   document.getElementById('topbar').style.display='flex';
   document.getElementById('information').classList.remove('active');
   document.getElementById('business').classList.remove('active');
+  document.getElementById('shop').classList.remove('active');
   document.getElementById(id).classList.add('active');
 }
 function showBusinessPage(){ showPage('business'); }
 function showInformationPage(){ showPage('information'); }
+function showShopPage(){ showPage('shop'); }
 function toggleMenu(){ document.getElementById('menu').classList.toggle('active'); }
 function toggleSubmenu(id){ let el=document.getElementById(id); el.style.display = el.style.display==='block' ? 'none' : 'block'; }
 function closeMenu(){ document.getElementById('menu').classList.remove('active'); }
-function goHome(){ closeMenu(); document.getElementById('business').classList.remove('active'); document.getElementById('information').classList.remove('active'); document.getElementById('home').style.display='block'; document.getElementById('topbar').style.display='none'; }
+function goHome(){ closeMenu(); document.getElementById('business').classList.remove('active'); document.getElementById('information').classList.remove('active'); document.getElementById('shop').classList.remove('active'); document.getElementById('home').style.display='block'; document.getElementById('topbar').style.display='none'; }
 
 async function loadBusinessIntro(){
   showBusinessPage(); closeMenu(); const data=await fetchData();
@@ -432,6 +492,114 @@ async function loadEResidency(){ showBusinessPage(); closeMenu(); const data=awa
 async function loadNews(){ showInformationPage(); closeMenu(); const data=await fetchData(); let html='<h1>News</h1><p class="muted">Browse startup ecosystem news and open each article for full details.</p><div class="grid">'; data.news.forEach(n=>{ html+=`<div class="card" onclick="openNews(${n.id})"><h3>${n.title}</h3><p>${n.summary}</p></div>`; }); html+='</div>'; document.getElementById('info-content').innerHTML=html; }
 async function openNews(id){ showInformationPage(); closeMenu(); const data=await fetchData(); let n=data.news.find(x=>x.id===id); document.getElementById('info-content').innerHTML=`<h1>${n.title}</h1><p>${n.summary}</p><button class="btn primary" onclick="window.open('${n.source}', '_blank')">Original News Piece</button><button class="btn secondary" onclick="loadNews()">Back</button><div class="section"><h3>Article</h3><p>${n.article}</p></div>`; }
 async function loadInfo(type){ showInformationPage(); closeMenu(); const data=await fetchData(); if(type==='news') return loadNews(); const info=data.information[type]; document.getElementById('info-content').innerHTML=`<h1>${info.title}</h1><div class="section"><p>${info.content}</p></div>`; }
+
+const shopProducts = [
+  {id:'tshirt',name:'Silicon Port T-shirt',category:'t-shirts',price:29.90,image:fallbackImage,description:'Premium unisex cotton shirt with Tallinn’s digital port design.'},
+  {id:'mug',name:'Silicon Port Mug',category:'mugs',price:16.90,image:fallbackImage,description:'Ceramic 330 ml mug made for builders and big ideas.'},
+  {id:'keychain',name:'Silicon Port Keychain',category:'keychains',price:9.90,image:fallbackImage,description:'Brushed-metal Tallinn skyline keychain with blue enamel.'},
+  {id:'magnet',name:'Silicon Port Magnet',category:'magnets',price:7.90,image:fallbackImage,description:'Tallinn harbour sunset fridge magnet with a digital twist.'}
+];
+const shopCart = {};
+let activeShopFilter = 'all';
+let activeDiscount = '';
+let activeDiscountPercent = 0;
+const money = value => new Intl.NumberFormat('en-EE',{style:'currency',currency:'EUR'}).format(value);
+
+function productCard(product){
+  return `<article class="product-card" data-category="${product.category}">
+    <img src="${product.image}" alt="${product.name}" loading="lazy">
+    <div class="product-body"><h3>${product.name}</h3><p class="muted">${product.description}</p>
+      <div class="product-meta"><span class="price">${money(product.price)}</span><button class="btn primary" onclick="addToCart('${product.id}')">Add to order</button></div>
+    </div></article>`;
+}
+
+function loadShop(){
+  showShopPage(); closeMenu();
+  document.getElementById('shop-content').innerHTML=`
+    <section class="intro-hero shop-hero"><h1>Take a piece of Silicon Port home</h1><p>Souvenirs inspired by Tallinn’s old harbour, digital future and startup spirit.</p></section>
+    <section aria-labelledby="featured-title"><h2 id="featured-title">Featured souvenirs</h2>
+      <div class="shop-carousel-wrap"><button class="carousel-control prev" onclick="moveShopCarousel(-1)" aria-label="Previous product"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="shop-carousel" id="shop-carousel">${shopProducts.map(p=>`<article class="featured-product"><img src="${p.image}" alt="${p.name}"><div class="featured-copy"><h3>${p.name}</h3><p class="muted">${p.description}</p><span class="price">${money(p.price)}</span><br><button class="btn primary" onclick="addToCart('${p.id}')">Add to order</button></div></article>`).join('')}</div>
+      <button class="carousel-control next" onclick="moveShopCarousel(1)" aria-label="Next product"><i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+    <section class="section" id="products"><h2>All products</h2><div class="shop-toolbar" role="group" aria-label="Product filters">
+      ${[['all','All'],['t-shirts','T-shirts'],['mugs','Mugs'],['keychains','Keychains'],['magnets','Magnets']].map(([key,label])=>`<button class="filter-btn ${key==='all'?'active':''}" data-filter="${key}" onclick="filterProducts('${key}',this)">${label}</button>`).join('')}
+      </div><div class="product-grid" id="product-grid">${shopProducts.map(productCard).join('')}</div></section>
+    <section class="section" id="checkout"><h2>Order & payment</h2><p class="muted">Enter your delivery details, apply a discount code and continue to Montonio’s secure payment page.</p>
+      <div class="checkout-layout"><form class="order-form" id="order-form" onsubmit="startMontonioCheckout(event)">
+        <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+        <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address" required></div>
+        <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+        <div class="field"><label for="postalCode">Postal code</label><input id="postalCode" name="postalCode" autocomplete="postal-code" required></div>
+        <div class="field"><label for="country">Country</label><select id="country" name="country" autocomplete="country" required><option value="EE">Estonia</option><option value="FI">Finland</option><option value="LV">Latvia</option><option value="LT">Lithuania</option></select></div>
+        <div class="field"><label for="delivery">Delivery</label><select id="delivery" name="delivery"><option value="parcel">Parcel machine — €3.90</option><option value="pickup">Tallinn pickup — Free</option></select></div>
+        <div class="field full"><label for="notes">Order notes (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+      </form>
+      <aside class="order-summary"><h3>Your order</h3><div id="cart-lines"></div>
+        <div class="discount-row"><input id="discount-code" placeholder="Discount code" aria-label="Discount code"><button class="btn secondary" type="button" onclick="applyDiscount()">Apply</button></div>
+        <div id="discount-status" class="status-message" aria-live="polite"></div><div id="order-totals"></div>
+        <button class="montonio-btn" id="montonio-pay" type="submit" form="order-form"><i class="fa-solid fa-lock"></i> Pay securely with Montonio</button>
+        <div id="checkout-status" class="status-message" aria-live="polite"></div>
+      </aside></div></section>`;
+  renderCart();
+}
+
+function moveShopCarousel(direction){
+  const carousel=document.getElementById('shop-carousel');
+  const card=carousel.querySelector('.featured-product');
+  carousel.scrollBy({left:direction*(card.offsetWidth+22),behavior:'smooth'});
+}
+function filterProducts(category,button){
+  activeShopFilter=category;
+  document.querySelectorAll('.filter-btn').forEach(btn=>btn.classList.remove('active')); button.classList.add('active');
+  document.querySelectorAll('#product-grid .product-card').forEach(card=>card.style.display=category==='all'||card.dataset.category===category?'block':'none');
+}
+function addToCart(id){ shopCart[id]=(shopCart[id]||0)+1; renderCart(); document.getElementById('checkout').scrollIntoView({behavior:'smooth',block:'start'}); }
+function changeQuantity(id,delta){ shopCart[id]=Math.max(0,(shopCart[id]||0)+delta); if(!shopCart[id]) delete shopCart[id]; renderCart(); }
+function cartSubtotal(){ return shopProducts.reduce((sum,p)=>sum+(shopCart[p.id]||0)*p.price,0); }
+function discountAmount(){ return cartSubtotal()*(activeDiscountPercent/100); }
+function deliveryAmount(){ const select=document.getElementById('delivery'); return select&&select.value==='pickup'?0:3.90; }
+function renderCart(){
+  const count=Object.values(shopCart).reduce((a,b)=>a+b,0); const badge=document.getElementById('cart-count'); if(badge) badge.textContent=count;
+  const lines=document.getElementById('cart-lines'); const totals=document.getElementById('order-totals'); if(!lines||!totals)return;
+  const selected=shopProducts.filter(p=>shopCart[p.id]);
+  lines.innerHTML=selected.length?selected.map(p=>`<div class="cart-line"><div><strong>${p.name}</strong><br><span class="qty-controls"><button type="button" onclick="changeQuantity('${p.id}',-1)" aria-label="Remove one">−</button><span>${shopCart[p.id]}</span><button type="button" onclick="changeQuantity('${p.id}',1)" aria-label="Add one">+</button></span></div><strong>${money(p.price*shopCart[p.id])}</strong></div>`).join(''):'<p class="muted">Your order is empty.</p>';
+  const subtotal=cartSubtotal(),discount=discountAmount(),delivery=selected.length?deliveryAmount():0,total=Math.max(0,subtotal-discount+delivery);
+  totals.innerHTML=`<div class="cart-line"><span>Subtotal</span><span>${money(subtotal)}</span></div>${discount?`<div class="cart-line"><span>Discount</span><span>−${money(discount)}</span></div>`:''}<div class="cart-line"><span>Delivery</span><span>${money(delivery)}</span></div><div class="total-line"><span>Total</span><span>${money(total)}</span></div>`;
+  document.getElementById('montonio-pay').disabled=!selected.length;
+  const deliverySelect=document.getElementById('delivery'); if(deliverySelect&&!deliverySelect.dataset.bound){deliverySelect.addEventListener('change',renderCart);deliverySelect.dataset.bound='true';}
+}
+async function applyDiscount(){
+  const code=document.getElementById('discount-code').value.trim().toUpperCase(); const status=document.getElementById('discount-status');
+  if(!code){activeDiscount='';activeDiscountPercent=0;status.textContent='';renderCart();return;}
+  const apiBase=(window.SILICON_PORT_API_BASE||'').replace(/\/$/,'');
+  if(!apiBase){status.textContent='Discount validation needs the shop API URL in config.js.';status.className='status-message error';return;}
+  status.textContent='Checking code…';status.className='status-message';
+  try{
+    const response=await fetch(`${apiBase}/api/discounts/validate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,subtotal:cartSubtotal()})});
+    const result=await response.json();
+    if(!response.ok||!result.valid)throw new Error(result.error||'This discount code is not valid.');
+    activeDiscount=result.code;activeDiscountPercent=result.percent;
+    status.textContent=`${result.code} applied — ${result.percent}% off.`;status.className='status-message success';renderCart();
+  }catch(error){activeDiscount='';activeDiscountPercent=0;status.textContent=error.message;status.className='status-message error';renderCart();}
+}
+async function startMontonioCheckout(event){
+  event.preventDefault(); const status=document.getElementById('checkout-status'); const button=document.getElementById('montonio-pay');
+  if(!Object.keys(shopCart).length){status.textContent='Add at least one product first.';status.className='status-message error';return;}
+  const apiBase=(window.SILICON_PORT_API_BASE||'').replace(/\/$/,''); const endpoint=apiBase?`${apiBase}/api/checkout`:'';
+  if(!endpoint){status.textContent='Montonio checkout is ready for merchant configuration. Add the checkout endpoint in config.js.';status.className='status-message error';return;}
+  button.disabled=true;status.textContent='Creating your secure Montonio payment…';status.className='status-message';
+  const customer=Object.fromEntries(new FormData(event.currentTarget).entries());
+  const items=Object.entries(shopCart).map(([id,quantity])=>({id,quantity}));
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer,items,discountCode:activeDiscount})});
+    const result=await response.json(); if(!response.ok||!result.paymentUrl)throw new Error(result.error||'Could not create payment');
+    window.location.assign(result.paymentUrl);
+  }catch(error){status.textContent=error.message;status.className='status-message error';button.disabled=false;}
+}
 </script>
 </body>
 </html>

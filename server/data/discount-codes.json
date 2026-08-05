@@ -1,0 +1,16 @@
+{
+  "PORT10": {
+    "percent": 10,
+    "active": true,
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "validUntil": "2027-12-31T23:59:59.999Z",
+    "minimumOrder": 0
+  },
+  "WELCOME15": {
+    "percent": 15,
+    "active": true,
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "validUntil": "2027-12-31T23:59:59.999Z",
+    "minimumOrder": 25
+  }
+}

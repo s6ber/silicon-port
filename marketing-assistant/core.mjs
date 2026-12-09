@@ -6,7 +6,7 @@ export function catalogue(initial=[],save=()=>{}){
 
 export function draft(input,currency='EUR'){
  const t=input.instructions, get=k=>t.match(new RegExp('(?:^|\\n|;)\\s*'+k+'\\s*:\\s*([^\\n;]+)','i'))?.[1]?.trim()||'';
- const price=(get('price')||t.match(/\bprice\s*[:=]?\s*(\d+(?:[.,]\d{1,2})?)/i)?.[1]||'').replace(new RegExp('\\s*'+currency+'$','i'),'').replace(',','.'), stock=get('stock')||t.match(/\b(\d+)\s+(?:units?\s+)?in stock\b/i)?.[1]||t.match(/\bstock\s*[:=]?\s*(\d+)\b/i)?.[1]||'';
+ const price=(get('price')||t.match(/\bprice\s*[:=]?\s*(\d+(?:[.,]\d{1,2})?)(?![\d.,])/i)?.[1]||'').replace(new RegExp('\\s*'+currency+'$','i'),'').replace(',','.'), stock=get('stock')||t.match(/\b(\d+)\s+(?:units?\s+)?in stock\b/i)?.[1]||t.match(/\bstock\s*[:=]?\s*(\d+)(?![\d.,])\b/i)?.[1]||'';
  return {sku:get('sku'),name:get('name'),description:get('description'),category:get('category'),priceMinor:/^\d+(\.\d{1,2})?$/.test(price)?Math.round(Number(price)*100):null,stock:/^\d+$/.test(stock)?Number(stock):null,currency,barcode:get('barcode'),specifications:get('specifications'),seoTitle:get('name'),seoDescription:get('description').slice(0,160),images:input.images,source:input.source};
 }
 

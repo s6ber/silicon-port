@@ -61,10 +61,10 @@
     {
       "id": 4,
       "name": "AI Marketing Assistant",
-      "description": "A Silicon Port pilot for small and medium-sized e-commerce businesses: manage your online product catalogue directly from WhatsApp, without opening a store administration panel.<br><br><strong>Upload New Product:</strong> Send a supplier link or PDF, upload product photographs, provide instructions and review an AI-generated listing before publishing.<br><br><strong>Edit Product:</strong> Find an existing product, select information to change, review and approve the update.<br><br><strong>Update Stock:</strong> Add, remove or set inventory quantities with confirmation.<br><br><strong>Update Price:</strong> Review the current price, enter a new price and confirm the change.<br><br>The proposed platform uses secure employee access, human approval, activity logs and replaceable e-commerce connectors. Abicart is the initial target integration; other platforms can be added after feasibility testing. No website migration is required for supported stores. Contact Silicon Port to discuss pilot participation.",
-      "status": "Pilot Proposal",
+      "description": "A Silicon Port pilot for small and medium-sized e-commerce businesses: manage your online product catalogue directly from a messaging assistant, without opening a store administration panel.<br><br><strong>Upload New Product:</strong> Send a supplier link or PDF, upload product photographs, provide instructions and review an AI-generated listing before publishing.<br><br><strong>Edit Product:</strong> Find an existing product, select information to change, review and approve the update.<br><br><strong>Update Stock:</strong> Add, remove or set inventory quantities with confirmation.<br><br><strong>Update Price:</strong> Review the current price, enter a new price and confirm the change.<br><br>The proposed platform uses secure employee access, human approval, activity logs and replaceable e-commerce connectors. Abicart is the initial target integration; other platforms can be added after feasibility testing. No website migration is required for supported stores. Contact Silicon Port to discuss pilot participation.<br><br><strong>Try the interactive prototype:</strong> <a href=\"marketing-assistant/\">Open Marketing Assistant demo</a>. It uses a local sample catalogue; Telegram and live store integrations are planned.",
+      "status": "Interactive prototype",
       "organizer": "Silicon Port",
-      "timeline": "MVP development and pilot — schedule to be agreed",
+      "timeline": "Prototype available; Telegram and store pilot planned",
       "form": "mailto:info@siliconport.ee?subject=AI%20Marketing%20Assistant%20pilot"
     }
   ],

@@ -6,7 +6,7 @@ export function catalogue(initial=[],save=()=>{}){
 
 export function draft(input,currency='EUR'){
  const t=input.instructions, get=k=>t.match(new RegExp('(?:^|\\n|;)\\s*'+k+'\\s*:\\s*([^\\n;]+)','i'))?.[1]?.trim()||'';
- const price=get('price').replace(new RegExp('\\s*'+currency+'$','i'),'').replace(',','.'), stock=get('stock');
+ const price=(get('price')||t.match(/\bprice\s*[:=]?\s*(\d+(?:[.,]\d{1,2})?)/i)?.[1]||'').replace(new RegExp('\\s*'+currency+'$','i'),'').replace(',','.'), stock=get('stock')||t.match(/\b(\d+)\s+(?:units?\s+)?in stock\b/i)?.[1]||t.match(/\bstock\s*[:=]?\s*(\d+)\b/i)?.[1]||'';
  return {sku:get('sku'),name:get('name'),description:get('description'),category:get('category'),priceMinor:/^\d+(\.\d{1,2})?$/.test(price)?Math.round(Number(price)*100):null,stock:/^\d+$/.test(stock)?Number(stock):null,currency,barcode:get('barcode'),specifications:get('specifications'),seoTitle:get('name'),seoDescription:get('description').slice(0,160),images:input.images,source:input.source};
 }
 
@@ -26,7 +26,7 @@ export function assistant({store,generate=draft,currency='EUR'}){
  async function dispatch(state,event){
  const s=clone(state||{stage:'home'}),a=event.type==='action'?event.id:'',t=event.type==='text'?String(event.text||'').trim():'';
  if(a==='cancel'||a==='home')return home();
- if(['home','done'].includes(s.stage)&&menu.some(([id])=>id===a)){s.mode=a;s.stage=a==='new'?'source':'search';s.images=[];return out(s,a==='new'?'1. Send a supplier link, upload a supplier PDF, or paste supplier information. Demo: link and PDF names are recorded, not automatically read.':'Send a product name, SKU, barcode or product URL.',cancel);}
+ if(['home','done'].includes(s.stage)&&menu.some(([id])=>id===a)){s.mode=a;s.stage=a==='new'?'source':'search';s.images=[];return out(s,a==='new'?'1. Send a supplier link, upload a supplier PDF, or paste supplier information. Local demo records links and PDF names; configured local AI mode can read approved links and text PDFs.':'Send a product name, SKU, barcode or product URL.',cancel);}
  if(s.stage==='source'&&(t||event.type==='pdf')){s.source=event.type==='pdf'?'PDF: '+event.name:t;s.stage='photos';return out(s,'2. Upload product photographs.',photos);}
  if(s.stage==='photos'){
  if(a==='back'){s.stage='source';return out(s,'Send supplier link or PDF again.',cancel);}
@@ -34,7 +34,7 @@ export function assistant({store,generate=draft,currency='EUR'}){
  if(event.type==='images'){s.images=[...s.images,...event.images].slice(0,6);return out(s,`${s.images.length} photograph(s) received (maximum 6). Upload more or continue.`,photos);}
  return out(s,'Use the attachment control to upload photos, or select Next.',photos);
  }
- if(s.stage==='instructions'&&t){try{s.draft=await generate({source:s.source,images:s.images,instructions:t},currency);s.draft={...s.draft,currency,images:s.images,source:s.source};return preview(s);}catch{return out(s,'Draft generation failed. Please try again.',cancel);}}
+ if(s.stage==='instructions'&&t){try{s.draft=await generate({source:s.source,images:s.images,instructions:t},currency);s.draft={...s.draft,currency,images:s.images,source:s.source};return preview(s);}catch(e){return out(s,'Draft generation failed: '+e.message+' You can retry or return to the menu.',cancel);}}
  if(s.stage==='search'&&t){let found=store.search(t);s.matches=found.map(p=>p.sku);if(!found.length)return out(s,'No product found. Try another name or SKU.',cancel);s.stage='select';return out(s,'Select product.',[...found.map(p=>['pick:'+p.sku,`${p.name} (${p.sku})`]),['back','Search again'],...cancel]);}
  if(s.stage==='select'){if(a==='back'){s.stage='search';return out(s,'Search for a product.',cancel);}if(a.startsWith('pick:')&&s.matches.includes(a.slice(5))){let p=store.get(a.slice(5));if(p)return selected(s,p);}}
  if(s.stage==='preview'){if(a==='change')return changes(s);if(a==='publish'&&!missing(s.draft).length)return finish(s);return preview(s);}
